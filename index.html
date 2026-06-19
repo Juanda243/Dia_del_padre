@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+<title>El Hombre Que Nunca Se Rindió</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<video id="videoFondo" autoplay muted loop playsinline>
+    <source src="ezyZip.mp4" type="video/mp4">
+</video>
+<!-- PORTADA -->
+
+<section class="portada" id="portada">
+
+    <div class="fondo"></div>
+
+    <div class="contenido-portada">
+
+
+        <h1>
+            EL HOMBRE<br>
+            QUE NUNCA<br>
+            SE RINDIÓ
+        </h1>
+
+        <p>
+            Una historia basada en hechos reales.
+        </p>
+
+        <button id="comenzar" class="btn">
+            COMENZAR
+        </button>
+
+    </div>
+
+</section>
+
+<!-- CUENTA REGRESIVA -->
+
+<div class="contador" id="contador">
+    3
+</div>
+
+<!-- DOCUMENTAL -->
+
+<main id="documental">
+
+    <section class="intro">
+
+        <p class="mini">
+            PRESENTANDO A:
+        </p>
+
+        <img src="IMG-20230319-WA0017.jpg" alt="Papá">
+
+        <h2>
+            Mi Papá
+        </h2>
+
+        <p>
+            El protagonista de esta historia.
+        </p>
+
+    </section>
+
+    <section class="escena">
+
+        <span>🎙️ ¿Quién es este hombre?</span>
+
+        <h3>Un ejemplo</h3>
+
+        <p>
+            Es alguien que siguió adelante incluso cuando las cosas eran difíciles.
+            Alguien que trabajó y lucho todos los dias por él y su familia.
+        </p>
+
+    </section>
+
+    <section class="escena">
+
+        <span>🎙️ ¿Cuál fue su mayor logro?</span>
+
+        <h3>Su familia</h3>
+
+        <p>
+            No fueron los títulos ni las cosas materiales.
+            Fue el amor, los valores y los recuerdos que dejó en quienes lo rodean.
+        </p>
+
+    </section>
+
+    <section class="escena">
+
+        <span>🎙️ ¿Cuál es su superpoder?</span>
+
+        <div class="poderes">
+
+            <div>💪 Nunca rendirse</div>
+
+            <div>❤️ Amar sin condiciones</div>
+
+            <div>🛠️ Resolver problemas</div>
+
+            <div>😄 Hacer sonreír</div>
+
+        </div>
+
+    </section>
+
+    <section class="escena">
+
+        <span>🎙️ ¿Qué dejó en nosotros?</span>
+
+        <h3>Sus enseñanzas</h3>
+
+        <p>
+            Nos enseñó a luchar por nuestros sueños,
+            a ser fuertes cuando la vida se pone difícil
+            y a valorar a las personas que amamos.
+        </p>
+
+    </section>
+
+    <!-- PREMIO -->
+
+    <section class="premio">
+
+        <img src="PhotoshopExtension_Image.png" alt="Papá">
+
+        <h4>🏆 PREMIO A TODA UNA VIDA</h4>
+
+        <h1>PAPÁ</h1>
+
+        <p>
+            Por años de esfuerzo, dedicación,
+            amor y ejemplo.
+        </p>
+
+        <div class="linea"></div>
+
+        <p class="final-texto">
+            Gracias por cada sacrificio,
+            cada consejo y cada momento.
+        </p>
+
+        <p class="firma">
+            Con cariño ❤️<br>
+            Tus hijos.
+        </p>
+
+    </section>
+
+</main>
+
+<audio id="musicaFondo" preload="auto">
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const boton = document.getElementById("comenzar");
+const portada = document.getElementById("portada");
+const contador = document.getElementById("contador");
+const documental = document.getElementById("documental");
+const musica = document.getElementById("musicaFondo");
+console.log(musica);
+console.log(musica.currentSrc);
+const video = document.getElementById("videoFondo");
+video.classList.add("mostrar");
+
+documental.style.display = "none";
+
+boton.addEventListener("click", async () => {
+
+    portada.style.opacity = "0";
+
+    await esperar(1000);
+
+    portada.style.display = "none";
+
+    contador.style.display = "flex";
+
+    contador.textContent = "3";
+    await esperar(1000);
+
+    contador.textContent = "2";
+    await esperar(1000);
+
+    contador.textContent = "1";
+    await esperar(1000);
+
+    contador.textContent = "INICIANDO...";
+    
+    contador.classList.add("texto-pequeno");
+
+    await esperar(1800);
+
+    try {
+    musica.play();} 
+    catch (e) {
+    console.log(e);}
+
+contador.style.display = "none";
+documental.style.display = "block";
+
+window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+});
+
+});
+
+function esperar(ms){
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+window.onload = () => {
+    window.scrollTo(0,0);
+};
+
+
+</script>
+
+
+
+</body>
+</html>

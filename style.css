@@ -1,0 +1,289 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#000;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+/* PORTADA */
+
+.portada{
+    height:100vh;
+    position:relative;
+    transition:1s;
+}
+
+.fondo{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+    url("papa.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.contenido-portada{
+    position:relative;
+    z-index:2;
+
+    height:100%;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    padding:20px;
+}
+
+.etiqueta{
+    color:#d4af37;
+    letter-spacing:4px;
+    margin-bottom:20px;
+}
+
+.portada h1{
+    font-family:'Cinzel',serif;
+    font-size:4.5rem;
+    line-height:1.2;
+}
+
+.portada p{
+    margin-top:20px;
+    color:#d0d0d0;
+}
+
+.btn{
+    margin-top:40px;
+
+    background:#d4af37;
+    color:black;
+
+    border:none;
+
+    padding:16px 40px;
+
+    border-radius:50px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* CONTADOR */
+
+.contador{
+    position:fixed;
+    inset:0;
+
+    display:none;
+    justify-content:center;
+    align-items:center;
+
+    background:black;
+
+    font-size:9rem;
+
+    font-family:'Cinzel',serif;
+
+    color:#d4af37;
+
+    z-index:999;
+}
+
+.texto-pequeno{
+    font-size:3rem;
+}
+
+/* DOCUMENTAL */
+
+#documental{
+    animation:aparecer 2s ease;
+}
+
+.intro{
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px;
+}
+
+.mini{
+    color:#d4af37;
+    letter-spacing:4px;
+}
+
+.intro img{
+    width:220px;
+    height:220px;
+
+    object-fit:cover;
+    border-radius:50%;
+
+    border:5px solid #d4af37;
+
+    margin:30px 0;
+}
+
+.intro h2{
+    font-size:3rem;
+    font-family:'Cinzel',serif;
+}
+
+.escena{
+    max-width:900px;
+
+    margin:120px auto;
+
+    padding:0 25px;
+
+    border-left:3px solid #d4af37;
+}
+
+.escena span{
+    color:#d4af37;
+}
+
+.escena h3{
+    margin:15px 0;
+    font-size:2rem;
+}
+
+.escena p{
+    color:#d5d5d5;
+    line-height:2;
+}
+
+.poderes{
+    display:grid;
+    gap:15px;
+    margin-top:25px;
+}
+
+.poderes div{
+    background:#111;
+    border:1px solid #222;
+    padding:20px;
+    border-radius:12px;
+}
+
+.premio{
+    text-align:center;
+    padding:120px 20px;
+}
+
+.premio img{
+    width:250px;
+    height:250px;
+
+    border-radius:50%;
+    object-fit:cover;
+
+    border:5px solid #d4af37;
+}
+
+.premio h4{
+    margin-top:40px;
+    color:#d4af37;
+}
+
+.premio h1{
+    margin:20px 0;
+    font-size:4rem;
+    font-family:'Cinzel',serif;
+}
+
+.linea{
+    width:200px;
+    height:2px;
+
+    background:#d4af37;
+
+    margin:40px auto;
+}
+
+.final-texto{
+    max-width:600px;
+    margin:auto;
+}
+
+.firma{
+    margin-top:50px;
+    font-size:1.2rem;
+}
+
+#videoFondo{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#videoFondo.mostrar{
+    opacity: 0.3;
+}
+
+
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+@media(max-width:768px){
+
+    .portada h1{
+        font-size:2.5rem;
+    }
+
+    .contador{
+        font-size:5rem;
+    }
+
+    .texto-pequeno{
+        font-size:2rem;
+    }
+
+    .premio h1{
+        font-size:2.5rem;
+    }
+
+    .intro h2{
+        font-size:2rem;
+    }
+
+}
